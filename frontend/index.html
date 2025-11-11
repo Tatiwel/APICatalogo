@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Mensagens</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1>Sistema de Mensagens</h1>
+        
+        <!-- Formulário para adicionar mensagens -->
+        <div class="message-form">
+            <input 
+                type="text" 
+                id="messageInput" 
+                class="input-field" 
+                placeholder="Digite sua mensagem aqui..."
+            >
+            <button class="btn-submit" onclick="addMessage()">Enviar Mensagem</button>
+        </div>
+
+        <!-- Grid de mensagens -->
+        <div class="messages-grid" id="messagesGrid">
+            <!-- Cabeçalho -->
+            <div class="messages-header">
+                <div>ID</div>
+                <div>Mensagem</div>
+                <div>Data</div>
+                <div>Ações</div>
+            </div>
+            <!-- As mensagens serão inseridas aqui dinamicamente -->
+        </div>
+
+        <!-- Mensagem quando não há mensagens -->
+        <div class="no_messages_yet" id="noMessages" style="display: none;">
+            Nenhuma mensagem ainda. Adicione uma mensagem acima!
+        </div>
+    </div>
+
+    <!-- Modal de Preview da Mensagem -->
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mensagem Completa</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalMessageContent">
+                <!-- O conteúdo da mensagem será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

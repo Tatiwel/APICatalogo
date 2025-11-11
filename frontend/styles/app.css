@@ -1,0 +1,212 @@
+/* Container geral da "tabela" */
+.messages-grid {
+  display: table;
+  width: 100%;
+  border-collapse: collapse; /* remove o espaçamento entre as bordas */
+  margin-top: 20px; /* opcional: espaço acima da tabela */
+}
+
+/* Cabeçalho */
+.messages-header {
+  display: table-row;
+  background-color: #f0f0f0; /* cor de fundo para diferenciar o cabeçalho */
+  font-weight: bold;
+}
+
+.no_messages_yet {
+  text-align: center;
+  margin-top: 10%;
+  font-size: 1.2rem;
+  color: #999; /* cor cinza para o texto */
+}
+
+.messages-header > div {
+  display: table-cell;
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Linhas da tabela */
+.message-row {
+  display: table-row;
+}
+
+.message-row > div {
+  display: table-cell;
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.message-row:nth-child(even) {
+  background-color: #f9f9f9; /* cor de fundo alternada para linhas pares */
+}
+
+/* Estilo para o texto da mensagem com truncamento */
+.message-text {
+  color: #000000;
+  max-width: 300px; /* largura máxima para o texto */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.message-text:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+/* Wrapper para mensagens longas com quebra de linha */
+.message-text-wrapper {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.message-action {
+  display: flex !important; /* faz deste cell um flex container */
+  align-items: center !important; /* alinha verticalmente os ícones */
+  justify-content: center !important; /* alinha à esquerda; use center ou space-evenly se preferir */
+  gap: 8px !important; /* espaço fixo entre cada botão */
+}
+
+.action-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor; /* Faz com que o SVG herde a cor do elemento pai */
+}
+
+.action-icon:hover {
+  cursor: pointer;
+  transform: scale(1.1); /* leve aumento de tamanho ao passar o mouse */
+  transition: transform 0.2s ease; /* animação suave para o aumento de tamanho */
+}
+
+.btn-save,
+.btn-cancel,
+.btn-edit,
+.btn-delete {
+  margin: 0; /* elimina o `margin-left: 10px;` atual */
+  padding: 4px;
+}
+
+/* Modal de preview da mensagem */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  max-height: 70vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.25rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s ease;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+.modal-body {
+  color: #555;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .message-text {
+    max-width: 150px;
+  }
+  
+  .modal-content {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+  
+  .messages-header > div,
+  .message-row > div {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-text {
+    max-width: 100px;
+  }
+  
+  .action-icon {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .modal-content {
+    padding: 1rem;
+  }
+}
